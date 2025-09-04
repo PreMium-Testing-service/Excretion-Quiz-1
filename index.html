@@ -1,0 +1,1537 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDCAT Practice Test - Excretion and Homeostasis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 16px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .test-number {
+            font-size: 10px;
+            margin-top: 3px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 12px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .input-group {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: #333;
+            font-size: 12px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: border 0.3s;
+            padding-left: 30px; /* Space for icon */
+        }
+        
+        .input-group input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: #777;
+        }
+        
+        .btn {
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            display: block;
+            width: 100%;
+            margin-bottom: 6px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2575fc, #6a11cb);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 6px;
+            background: #f1f3f5;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-1px);
+        }
+        
+        .question-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin-bottom: 10px;
+            justify-content: center;
+        }
+        
+        .question-number {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+        
+        .question-number.current {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            border: 1px solid #6a11cb;
+            color: white;
+        }
+        
+        .question-number.answered {
+            background: linear-gradient(to right, #2ed573, #1e90ff);
+            border: 1px solid #2ed573;
+            color: white;
+        }
+        
+        .question-number.visited {
+            background: linear-gradient(to right, #ffa502, #ff4757);
+            border: 1px solid #ffa502;
+            color: white;
+        }
+        
+        .question {
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #2f3542;
+            line-height: 1.3;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        
+        .option {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 11px;
+        }
+        
+        .option:hover {
+            border-color: #6a11cb;
+            background: #f8f9fa;
+        }
+        
+        .option.selected {
+            border-color: #6a11cb;
+            background: #e6f7ff;
+        }
+        
+        .option.correct {
+            border-color: #2ed573;
+            background: #d4edda;
+        }
+        
+        .option.incorrect {
+            border-color: #ff4757;
+            background: #f8d7da;
+        }
+        
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        
+        .nav-btn {
+            flex: 1 1 48%; /* Allows buttons to wrap on smaller screens */
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        
+        /* New button colors */
+        .btn-back {
+            background: linear-gradient(to right, #4c5a70, #2c3e50);
+            color: white;
+        }
+        
+        .btn-next {
+            background: linear-gradient(to right, #2ed573, #1e90ff);
+            color: white;
+        }
+        
+        .btn-skip {
+            background: linear-gradient(to right, #ffa502, #ff4757);
+            color: white;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-reason {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .nav-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: 10px 0;
+            background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+        }
+        
+        .result-header {
+            color: #6a11cb;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        
+        /* New CSS for the student info table */
+        .student-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+            font-size: 11px;
+            text-align: left;
+        }
+        
+        .student-info-table th, .student-info-table td {
+            padding: 6px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .student-info-table th {
+            background: #f1f3f5;
+            font-weight: 600;
+        }
+        
+        .dmc {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            font-size: 11px;
+        }
+        
+        .dmc th {
+            background: #6a11cb;
+            color: white;
+            padding: 6px;
+            text-align: left;
+            font-size: 10px;
+        }
+        
+        .dmc td {
+            padding: 6px;
+            border-bottom: 1px solid #ddd;
+            font-size: 10px;
+        }
+        
+        .dmc tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .score {
+            font-size: 22px;
+            font-weight: 800;
+            color: #6a11cb;
+            margin: 10px 0;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 12px;
+            color: #777;
+            font-size: 10px;
+        }
+        
+        .logo {
+            font-size: 14px;
+            font-weight: 800;
+            color: #6a11cb;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        .alert {
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: none;
+            font-size: 11px;
+        }
+        
+        .alert-error {
+            background: #ffeaea;
+            color: #ff4757;
+            border: 1px solid #ff4757;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            font-size: 12px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .modal-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 11px;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #6a11cb;
+        }
+        
+        .time-display {
+            display: flex;
+            gap: 6px;
+            background: #f1f3f5;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            align-items: center;
+        }
+        
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .timer-box span {
+            font-weight: 700;
+            font-size: 10px;
+        }
+        
+        .reasoning-content {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+            font-size: 11px;
+            display: none;
+            border-left: 2px solid #6a11cb;
+        }
+        
+        .reasoning-content h4 {
+            margin-bottom: 5px;
+            color: #6a11cb;
+            font-size: 11px;
+        }
+        
+        .service-description {
+            font-size: 11px;
+            text-align: center;
+            margin: 10px 0;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            margin: 10px 0;
+        }
+        
+        .contact-btn-nav {
+            padding: 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: #555;
+        }
+        
+        @media (max-width: 600px) {
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-number {
+                width: 14px;
+                height: 14px;
+                font-size: 8px;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+            }
+            
+            .time-display {
+                flex-direction: column;
+                gap: 3px;
+                padding: 3px 6px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .navigation {
+                flex-direction: column;
+            }
+            .nav-btn {
+                flex: 1 1 100%;
+            }
+        }
+        
+        .svg-icon {
+            width: 11px;
+            height: 11px;
+        }
+        
+        .test-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 10px;
+            color: #555;
+        }
+        
+        .login-ui {
+            background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .premium-info {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 11px;
+            text-align: center;
+        }
+        
+        .login-description {
+            text-align: center;
+            font-size: 12px;
+            color: #333;
+            margin-bottom: 15px;
+            display: none; /* Hide the description box by default */
+        }
+        
+        .login-card {
+            padding: 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .contact-btn .svg-icon {
+            fill: currentColor;
+            width: 12px;
+            height: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Subject: Physiology</h1>
+        </div>
+        
+        <div class="content">
+            <div class="section active" id="signin-section">
+                <div class="login-card">
+                    <div class="logo">PreMium Testing Service</div>
+                    
+                    <div class="alert alert-error" id="login-error">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        Invalid password. Please try again.
+                    </div>
+                    
+                    <div class="input-group">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <input type="password" id="password" placeholder="Enter your password">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="checkPassword()">
+                        <svg class="input-icon" style="left: auto; right: 8px; color: white;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
+                            <path d="M12 16L16 12L12 8"></path>
+                            <path d="M8 12L16 12"></path>
+                        </svg>
+                        Sign In
+                    </button>
+                    
+                    <div class="contact-buttons">
+                        <a href="https://premium-testing-service.blogspot.com/?m=1" class="contact-btn">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 10h-1.26a8 8 0 0 0-14.74 0"></path>
+                                <path d="M21.2 16.51A8 8 0 0 0 18 10h1.26a8 8 0 0 0-14.74 0"></path>
+                            </svg>
+                            Blogger Website
+                        </a>
+                        <a href="mailto:hamadahmadbjr551@gmail.com" class="contact-btn">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            Contact Email
+                        </a>
+                        <a href="tel:03000047325" class="contact-btn">
+                            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3.08c0 1.1-.9 2-2 2-1.1 0-2-.9-2-2v-3.08c0-1.1.9-2 2-2h2c1.1 0 2 .9 2 2z"></path>
+                                <path d="M20 16.92c0-1.1-.9-2-2-2h-2.08"></path>
+                                <path d="M16 16.92c0-1.1-.9-2-2-2h-2.08"></path>
+                                <path d="M12 16.92c0-1.1-.9-2-2-2H9.92"></path>
+                                <path d="M8 16.92c0-1.1-.9-2-2-2H4"></path>
+                                <path d="M22 16.92L16.92 22"></path>
+                                <path d="M16.92 22L12 16.92"></path>
+                                <path d="M12 16.92L6.92 22"></path>
+                                <path d="M6.92 22L2 16.92"></path>
+                            </svg>
+                            Contact Number
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section" id="form-section">
+                <h2 style="text-align: center; margin-bottom: 10px; font-size: 14px;">Student Registration</h2>
+                
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email ending with @gmail.com">
+                </div>
+                
+                <div class="input-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" placeholder="+92XXXXXXXXXX">
+                </div>
+                
+                <button class="btn btn-primary" onclick="validateForm()">Proceed to Test</button>
+            </div>
+            
+            <div class="section" id="quiz-section">
+                <div class="quiz-header">
+                    <div class="quiz-title">Test No: PreMium-001PHY</div>
+                    <div class="time-display">
+                        <div class="timer-box">
+                            Total Time Left: <span id="total-timer">50:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <a href="https://premium-testing-service.blogspot.com/?m=1" class="contact-btn-nav">Website</a>
+                    <a href="mailto:hamadahmadbjr551@gmail.com" class="contact-btn-nav">Email</a>
+                    <a href="tel:03000047325" class="contact-btn-nav">Phone</a>
+                </div>
+                
+                <div class="question-menu" id="question-menu">
+                    </div>
+                
+                <div class="question" id="question-text">
+                    </div>
+                
+                <div class="options" id="options-container">
+                    </div>
+                
+                <div class="reasoning-content" id="reasoning-content">
+                    <h4>Reasoning:</h4>
+                    <p id="reasoning-text"></p>
+                </div>
+                
+                <div class="navigation">
+                    <button class="nav-btn btn-back" onclick="navigate('prev')">Back</button>
+                    <button class="nav-btn btn-next" onclick="navigate('next')">Next</button>
+                    <button class="nav-btn btn-skip" onclick="navigate('skip')">Skip</button>
+                    <button class="nav-btn btn-reason" onclick="toggleReasoning()">Reasoning</button>
+                    <button class="nav-btn btn-submit" onclick="showSubmitModal()">Submit</button>
+                </div>
+            </div>
+            
+            <div class="section" id="result-section">
+                <div class="header" style="padding: 12px; background: none; color: #333; text-align: left;">
+                    <div class="contact-info">
+                        <a href="https://premium-testing-service.blogspot.com/?m=1" class="contact-btn-nav" style="background: linear-gradient(to right, #2ed573, #1e90ff);">Website</a>
+                        <a href="mailto:hamadahmadbjr551@gmail.com" class="contact-btn-nav" style="background: linear-gradient(to right, #e74c3c, #c0392b);">Email</a>
+                        <a href="tel:03000047325" class="contact-btn-nav" style="background: linear-gradient(to right, #ffa502, #ff4757);">Phone</a>
+                    </div>
+                </div>
+                
+                <h2 style="text-align: center; margin-bottom: 10px; font-size: 14px;">Test Results</h2>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>MDCAT Practice Test</h3>
+                        <p>Test No: PreMium-001PHY</p>
+                    </div>
+                    
+                    <table class="student-info-table">
+                        <thead>
+                            <tr>
+                                <th>Detail</th>
+                                <th>Information</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-info-table-body">
+                        </tbody>
+                    </table>
+
+                    <div class="score" id="score">0/50</div>
+                    
+                    <table class="dmc">
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Total</th>
+                                <th>Correct</th>
+                                <th>Incorrect</th>
+                                <th>Score %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topic-score-body">
+                        </tbody>
+                    </table>
+                    
+                    <button class="btn btn-primary" onclick="showRetakeModal()" style="margin-top: 12px;">Retake Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="submit-modal">
+        <div class="modal-content">
+            <h3>Submit Test</h3>
+            <p>Are you sure you want to submit your test? You won't be able to change answers after submission.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-secondary" onclick="hideModal('submit-modal')">Cancel</button>
+                <button class="modal-btn btn-primary" onclick="submitTest()">Submit</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="retake-modal">
+        <div class="modal-content">
+            <h3>Retake Test</h3>
+            <p>Are you sure you want to retake the test? This will reset your current progress.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-secondary" onclick="hideModal('retake-modal')">Cancel</button>
+                <button class="modal-btn btn-primary" onclick="restartTest()">Retake</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz questions with reasoning
+        const questions = [
+            {
+                question: "An organism is discovered that excretes its nitrogenous waste with a water cost of 500ml per gram of nitrogen. This organism's excretory strategy is most constrained by which of the following ecological parameters?",
+                options: ["Limited access to metabolic energy for waste conversion", "A terrestrial environment with high evaporative water loss", "An aqueous habitat with abundant water availability", "The need to produce shelled, cleidoic eggs"],
+                correct: 2,
+                reasoning: "The water cost of 500ml/gN is the signature of ammonotely (excreting ammonia). The text states this strategy is only feasible for aquatic organisms, particularly in freshwater, where water is abundant for dissolving the highly toxic ammonia.",
+                topic: "Excretory Products & Osmoregulation"
+            },
+            {
+                question: "In a patient with severe liver failure, the conversion of ammonia to urea is impaired. A consequent sharp rise in blood ammonia levels would most directly disrupt cellular function by:",
+                options: ["Precipitating into insoluble crystals within the cytoplasm", "Altering the pH and interfering with membrane transport", "Increasing the osmolarity of the blood, causing edema", "Competing with oxygen for binding sites on hemoglobin"],
+                correct: 1,
+                reasoning: "The text explicitly states ammonia is highly toxic because it raises the pH of body fluids and interferes with membrane transport functions, which is the primary mechanism of its toxicity.",
+                topic: "Excretory Products & Osmoregulation"
+            },
+            {
+                question: "The high hydrostatic pressure essential for glomerular ultrafiltration is a direct consequence of the anatomical relationship between which two vascular structures?",
+                options: ["The renal artery and the peritubular capillaries", "The afferent arteriole and the efferent arteriole", "The vasa recta and the loop of Henle", "The interlobular veins and the renal vein"],
+                correct: 1,
+                reasoning: "The text highlights that the diameter of the efferent arteriole is smaller than the afferent arteriole. This creates a bottleneck, increasing the hydrostatic pressure within the glomerular capillaries upstream.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A drug that acts as a potent inhibitor of active transport in the thick ascending limb of the loop of Henle would most severely compromise the kidney's ability to:",
+                options: ["Filter plasma proteins from the blood", "Secrete hydrogen ions to regulate blood pH", "Generate a hypertonic medullary interstitium", "Reabsorb glucose and amino acids in the PCT"],
+                correct: 2,
+                reasoning: "The countercurrent multiplier system relies on active transport of NaCl out of the water-impermeable ascending limb to create the high osmolarity in the renal medulla. Inhibiting this transport would dismantle the osmotic gradient.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The evolutionary transition from ammonotely to ureotely in vertebrate ancestors likely coincided with the move to terrestrial environments primarily due to:",
+                options: ["A higher metabolic rate requiring a less toxic waste product", "The need to conserve water, reducing the osmotic cost of excretion", "The scarcity of water necessary to dissolve the waste product", "The development of a loop of Henle for water reabsorption"],
+                correct: 1,
+                reasoning: "Urea is 100,000 times less toxic than ammonia, meaning it requires only 50ml of water per gram of nitrogen to dilute, compared to 500ml for ammonia. This represents a 90% reduction in water cost, which is the key selective advantage for terrestrial life.",
+                topic: "Excretory Products & Osmoregulation"
+            },
+            {
+                question: "If the peritubular capillaries were damaged, the function of the nephron segment most immediately affected would be the:",
+                options: ["Glomerulus, reducing filtration rate", "Proximal convoluted tubule, impairing reabsorption", "Distal convoluted tubule, halting secretion", "Collecting duct, preventing water reabsorption"],
+                correct: 1,
+                reasoning: "The text states the peritubular capillaries arise from the efferent arteriole and form a plexus around the PCT and DCT. They are crucial for reclaiming reabsorbed substances from these tubules. The PCT is the site of the bulk (80%) of reabsorption.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "In the context of the countercurrent multiplier, the term 'multiplier' refers to the mechanism's ability to:",
+                options: ["Multiply the number of ions secreted into the tubule", "Use energy to create a large osmotic gradient from a small initial difference", "Increase the flow rate of filtrate through the nephron", "Amplify the action of hormones like ADH and aldosterone"],
+                correct: 1,
+                reasoning: "The countercurrent multiplier uses the single effect of active salt removal from the ascending limb to progressively 'multiply' or amplify a small transverse osmotic difference into a large longitudinal gradient in the medulla.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A patient with hyperparathyroidism develops hypercalcemia, leading to hypercalciuria. This patient is at greatest risk for forming which type of renal calculi?",
+                options: ["Uric acid stones", "Cystine stones", "Calcium oxalate stones", "Magnesium ammonium phosphate stones"],
+                correct: 2,
+                reasoning: "The text directly links hypercalciuria (high calcium in urine) and hyperoxaluria to calcium oxalate stones, which are the most common type (70% of patients).",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The principal reason a transplanted kidney is placed in the iliac fossa (lower abdomen) rather than the native renal location is to:",
+                options: ["Facilitate its attachment to the iliac artery and vein and proximity to the bladder", "Protect it from the rib cage, which would cause mechanical damage", "Isolate it from the immune system's surveillance in the abdominal cavity", "Place it in a warmer environment to enhance its metabolic function"],
+                correct: 0,
+                reasoning: "The text explicitly states the surgical site is chosen because the new kidney can be easily attached to a large artery (like the iliac/femoral) and is right next to the bladder for ureter attachment.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "A negative crossmatch in pre-transplant testing indicates that:",
+                options: ["The donor and recipient have identical HLA antigens", "The recipient's blood lacks antibodies that react against the donor's cells", "The donor's kidney has a sufficient number of nephrons for the recipient", "The recipient's immune system is too weak to reject the graft"],
+                correct: 1,
+                reasoning: "A negative crossmatch, as described in the text, means the donor's blood does not initiate an antibody response from the recipient's blood, which is crucial to prevent hyperacute rejection.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "Juxtamedullary nephrons are critically important for survival during dehydration specifically because their long loops of Henle:",
+                options: ["Filter a larger volume of plasma than cortical nephrons", "Are the primary site for glucose reabsorption", "Allow for the creation of a maximal medullary osmotic gradient", "Secrete a higher concentration of toxic wastes"],
+                correct: 2,
+                reasoning: "The text states that the long loops of Henle in juxtamedullary nephrons are responsible for the development of the deep medullary osmotic gradients used to concentrate urine when water is scarce.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The reabsorption of water from the filtrate in the collecting duct is not obligatory but is instead facultative, meaning it is directly controlled by:",
+                options: ["The blood pressure in the glomerulus", "The concentration of urea in the medulla", "The presence of anti-diuretic hormone (ADH)", "The rate of sodium pumping in the ascending limb"],
+                correct: 2,
+                reasoning: "The text states that the collecting ducts are impermeable but ADH opens water channels, making water reabsorption variable and dependent on the body's hydration status (facultative).",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "Non-shivering thermogenesis differs from shivering thermogenesis in that it:",
+                options: ["Is a voluntary, behavioral response to cold", "Involves muscle contractions to generate heat", "Produces a long-term increase in basal metabolic rate", "Is mediated primarily by adrenaline for a rapid response"],
+                correct: 2,
+                reasoning: "The text distinguishes the two: shivering is rapid heat production from muscle activity, while non-shivering thermogenesis is a long-term increase in metabolic rate regulated by thyroxin.",
+                topic: "Thermoregulation & Homeostasis"
+            },
+            {
+                question: "Vasodilation of cutaneous blood vessels in response to hyperthermia promotes heat loss primarily through which mechanism?",
+                options: ["Conduction and convection to the surrounding air", "Evaporation of sweat from the skin surface", "Radiation of infrared heat energy from the blood", "Increasing the metabolic rate of skin cells"],
+                correct: 2,
+                reasoning: "The text identifies radiation as the process accounting for about 50% of total heat loss. Vasodilation brings warm blood closer to the skin surface, enhancing heat loss via radiation.",
+                topic: "Thermoregulation & Homeostasis"
+            },
+            {
+                question: "The set point for core body temperature is determined and regulated by the:",
+                options: ["Thermoreceptors in the skin", "Motor cortex controlling shivering", "Thermoregulatory center in the hypothalamus", "Rate of sweating controlled by the pituitary gland"],
+                correct: 2,
+                reasoning: "The text explicitly states the hypothalamus acts as the body's thermostat, detecting blood temperature and initiating corrective responses. It contains the set point.",
+                topic: "Thermoregulation & Homeostasis"
+            },
+            {
+                question: "Pyrogens directly cause fever by:",
+                options: ["Stimulating widespread vasoconstriction to conserve heat", "Damaging the hypothalamic tissue to disrupt its function", "Acting on the hypothalamus to raise its temperature set point", "Increasing the metabolic activity of all body cells indiscriminately"],
+                correct: 2,
+                reasoning: "The text states that pyrogens 'directly affect the hypothalamus and increase the temperature set point,' which is the fundamental definition of how fever is induced.",
+                topic: "Thermoregulation & Homeostasis"
+            },
+            {
+                question: "The primary osmoregulatory challenge for a marine chondrichthyan (shark) is ______, and its strategy of being ureotelic addresses this by ______.",
+                options: ["Water loss; reducing the osmotic cost of excretion", "Salt gain; excreting concentrated salts", "Ammonia toxicity; converting it to a less toxic compound", "Urea retention; using it as an osmotic ballast"],
+                correct: 3,
+                reasoning: "While B and C are partially true, the text's emphasis on ureotely in marine organisms points to a deeper strategy. Sharks retain urea in their tissues to raise their internal osmolarity to match seawater, preventing osmotic water loss. Urea acts as an osmotic ballast.",
+                topic: "Excretory Products & Osmoregulation"
+            },
+            {
+                question: "The presence of microvilli (brush border) in the proximal convoluted tubule is a structural adaptation that maximizes the:",
+                options: ["Surface area for the selective reabsorption of solutes", "Rate of filtration from the glomerular capillaries", "Secretion of hydrogen ions and other wastes", "Resistance to the high pressure of the filtrate"],
+                correct: 0,
+                reasoning: "The text directly states that the microvilli in the PCT 'increase surface area for reabsorption,' which is the primary function of this segment.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "If a substance is present in the blood plasma but is completely absent from the glomerular filtrate of a healthy nephron, the most likely reason is that the substance:",
+                options: ["Is bound to large plasma proteins that are not filtered", "Is actively secreted back into the blood from the tubule", "Is a small ion that is reabsorbed immediately in the PCT", "Is metabolized by the cells of the Bowman's capsule"],
+                correct: 0,
+                reasoning: "The filtration barrier in the glomerulus prevents large molecules like proteins from passing into Bowman's capsule. If a substance is bound to these proteins, it will also be retained in the blood.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The condition where kidneys suddenly become unable to filter wastes, often due to low blood flow or direct damage, is specifically classified as:",
+                options: ["Chronic Renal Failure (CRF)", "Nephrolithiasis", "Acute Kidney Injury (AKI)", "Uremia"],
+                correct: 2,
+                reasoning: "The text defines acute kidney failure as a sudden inability to filter wastes, developing rapidly over hours or days, often in hospitalized patients. This is the modern term for Acute Kidney Injury (AKI).",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "In the hierarchy of water conservation, the excretory product that represents the greatest evolutionary adaptation to xeric environments is:",
+                options: ["Ammonia, due to its high solubility and rapid diffusion", "Urea, as it represents a balance between toxicity and water cost", "Uric acid, because it precipitates and is excreted with minimal water loss", "Carbon dioxide, as it is excreted through the lungs without water"],
+                correct: 2,
+                reasoning: "The text states uric acid requires only 1ml of water per gram of nitrogen for excretion, making it the most water-efficient nitrogenous waste, ideal for animals in arid environments or those laying shelled eggs.",
+                topic: "Excretory Products & Osmoregulation"
+            },
+            {
+                question: "The function of the vasa recta, which run parallel to the loops of Henle, is best described as:",
+                options: ["Delivering oxygen and nutrients to the renal medulla", "Supplying the glomerulus with high-pressure blood", "Reabsorbing substances from the proximal tubule", "Removing reabsorbed water and solutes without dissipating the osmotic gradient"],
+                correct: 3,
+                reasoning: "The vasa recta act as a countercurrent exchanger. Their hairpin structure and slow blood flow allow them to remove reabsorbed water and solutes while preserving the crucial osmotic gradient set up by the loop of Henle.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A patient with end-stage renal disease (ESRD) experiences fatigue and shortness of breath. This is most directly attributed to the kidney's failure to produce which hormone?",
+                options: ["Renin", "Aldosterone", "Antidiuretic Hormone (ADH)", "Erythropoietin (EPO)"],
+                correct: 3,
+                reasoning: "The text notes that kidneys help control red blood cell formation by secreting erythropoietin. Failure of this function leads to anemia, causing fatigue and shortness of breath.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The process of 'tubular secretion' primarily serves the purpose of:",
+                options: ["Reclaiming essential nutrients like glucose from the filtrate", "Eliminating excess water to produce dilute urine", "Adding specific wastes and ions to the filtrate for precise elimination", "Generating the hydrostatic pressure needed for filtration"],
+                correct: 2,
+                reasoning: "The text defines tubular secretion as the process where substances like H+, K+, and drugs are secreted from the blood into the tubule lumen, fine-tuning elimination and regulating blood pH.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The initial filtrate formed in Bowman's capsule is best described as:",
+                options: ["Isotonic to blood plasma but lacking proteins", "Hypertonic to blood plasma due to concentrated wastes", "Hypotonic to blood plasma due to water reabsorption", "Identical in composition to urine"],
+                correct: 0,
+                reasoning: "The text states glomerular filtrate has a chemical composition similar to blood plasma but is formed by ultrafiltration, which excludes cellular elements and large proteins.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The primary role of aldosterone in the nephron is to:",
+                options: ["Make the collecting duct permeable to water", "Promote the active reabsorption of sodium ions", "Inhibit the secretion of hydrogen ions", "Increase the glomerular filtration rate"],
+                correct: 1,
+                reasoning: "The text mentions aldosterone in the context of controlling the movement of sodium chloride in the loop of Henle. Its primary action is to promote Na+ reabsorption (and K+ secretion) in the DCT and collecting duct.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A drug that blocks the action of ADH would result in:",
+                options: ["The production of a large volume of dilute urine", "The production of a small volume of concentrated urine", "Increased sodium reabsorption in the DCT", "Vasoconstriction of the afferent arteriole"],
+                correct: 0,
+                reasoning: "ADH opens water channels in the collecting duct. Blocking it would make the collecting duct impermeable to water, preventing water reabsorption and leading to the excretion of copious dilute urine (diabetes insipidus).",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The sensation of 'goosebumps' (piloerection) in humans is a vestigial response to cold that would have been more effective in furry ancestors because it:",
+                options: ["Increases blood flow to the skin surface", "Traps a layer of insulating air within the coat", "Stimulates shivering thermogenesis", "Increases the metabolic rate of skin cells"],
+                correct: 1,
+                reasoning: "The text explains piloerection traps air in the erected hair, which acts as an insulator. In humans with minimal hair, this is ineffective, but in furry mammals, it significantly reduces heat loss.",
+                topic: "Thermoregulation & Homeostasis"
+            },
+            {
+                question: "The final factor determining the exact concentration of urine excreted is the:",
+                options: ["Glomerular filtration rate", "Permeability of the collecting duct to water", "Length of the loop of Henle", "Rate of tubular secretion in the DCT"],
+                correct: 1,
+                reasoning: "The medullary gradient is set by the loop of Henle. The final step is the variable reabsorption of water from the filtrate as it passes through the collecting duct, a process controlled by ADH. This determines the final urine concentration.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A 'staghorn' calculus is a branching stone that forms in the renal pelvis. It is most commonly associated with which type of stone?",
+                options: ["Calcium oxalate", "Uric acid", "Cystine", "Magnesium ammonium phosphate (struvite)"],
+                correct: 3,
+                reasoning: "Staghorn calculi, due to their branching shape, are typically associated with infection-related stones like magnesium ammonium phosphate (struvite), which form in alkaline urine caused by urea-splitting bacteria.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The primary nitrogenous waste product excreted by tadpoles (ammonia) differs from that excreted by adult frogs (urea). This shift is an example of:",
+                options: ["Allosteric inhibition of metabolic enzymes", "A physiological adaptation to a change in habitat", "Genetic drift over the organism's lifespan", "The development of a loop of Henle"],
+                correct: 1,
+                reasoning: "Tadpoles are aquatic (ammonotelic), while adult frogs are semi-terrestrial (ureotelic). The change in excretory product mirrors the change in habitat and water availability, representing a physiological adaptation.",
+                topic: "Excretory Products & Osmoregulation"
+            },
+            {
+                question: "The cells that wrap around the glomerular capillaries and form the visceral layer of Bowman's capsule are called:",
+                options: ["Mesangial cells", "Podocytes", "Juxtaglomerular cells", "Macula densa cells"],
+                correct: 1,
+                reasoning: "The text explicitly names the cells of Bowman's capsule that wrap around the capillaries as podocytes, which play a key role in filtration.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The primary driving force for the process of ultrafiltration in the renal corpuscle is:",
+                options: ["Osmotic pressure from plasma proteins", "Active transport by podocytes", "Hydrostatic pressure from the glomerular capillaries", "The concentration gradient between blood and filtrate"],
+                correct: 2,
+                reasoning: "The text repeatedly emphasizes that ultrafiltration is 'pressure filtration' and that the high hydrostatic pressure in the glomerulus is the force that pushes water and solutes into Bowman's capsule.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A patient with uncontrolled diabetes mellitus is at risk for chronic renal failure primarily because:",
+                options: ["High blood glucose overworks the glomerular filtration system", "Hyperglycemia causes direct toxic damage to the podocytes", "Ketoacidosis leads to acidic urine that damages the tubules", "Glycosuria promotes bacterial growth in the urinary tract"],
+                correct: 1,
+                reasoning: "While all can be factors, the primary cause of diabetic nephropathy is hyperglycemia-induced damage to the glomerular capillaries and podocytes, leading to proteinuria and progressive sclerosis.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The hormone released by the kidneys that plays a key role in regulating blood pressure by activating the renin-angiotensin-aldosterone system (RAAS) is:",
+                options: ["Aldosterone", "Renin", "Angiotensin", "Erythropoietin"],
+                correct: 1,
+                reasoning: "The text states the kidneys help regulate blood pressure by secreting the enzyme renin. Renin is the catalyst for the entire RAAS cascade.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The mechanism by which the ascending limb of the loop of Henle is 'impermeable to water' is fundamental to:",
+                options: ["Preventing backflow of filtrate into the Bowman's capsule", "Allowing salt to be actively pumped out without water following", "Creating a hypotonic filtrate that enters the distal tubule", "Protecting the medulla from becoming isotonic"],
+                correct: 1,
+                reasoning: "The water impermeability of the ascending limb is crucial. It allows active transport to remove NaCl without water passively following, thus diluting the tubular fluid and making the interstitium hypertonic.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "In the micturition reflex, the relaxation of the internal urethral sphincter is:",
+                options: ["A voluntary action under conscious control", "An involuntary action mediated by the autonomic nervous system", "Caused by the hormone ADH", "Triggered by a decrease in bladder pressure"],
+                correct: 1,
+                reasoning: "The internal urethral sphincter is made of smooth muscle and its relaxation is an involuntary reflex. The external sphincter is skeletal muscle and under voluntary control.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The term 'clearance' in renal physiology refers to the:",
+                options: ["Volume of plasma completely cleared of a substance per unit time", "Process of cleaning the filtrate in the proximal tubule", "Removal of all toxins from the blood by the liver", "Transparency of the urine indicating hydration"],
+                correct: 0,
+                reasoning: "This is a standard physiological definition. Renal clearance is the virtual volume of plasma from which a substance is completely removed by the kidneys per minute.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The presence of glucose in the urine (glycosuria) indicates that:",
+                options: ["The glomerular filtration barrier is damaged", "The transport maximum for glucose reabsorption has been exceeded", "The patient has been consuming excessive sugars", "The loop of Henle is not functioning properly"],
+                correct: 1,
+                reasoning: "Glucose is normally 100% reabsorbed in the PCT via carrier proteins. Glycosuria occurs when the blood glucose level is so high that it saturates these carriers, exceeding the renal threshold (transport maximum).",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The detrusor muscle is a layer of the _____ and its contraction is responsible for _____.",
+                options: ["Ureter; peristalsis of urine", "Bowman's capsule; increasing filtration pressure", "Urinary bladder; expelling urine", "Urethra; preventing incontinence"],
+                correct: 2,
+                reasoning: "The detrusor muscle is the smooth muscle wall of the urinary bladder. Its contraction increases intravesical pressure, forcing urine out through the urethra during micturition.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The macula densa cells are located in the _____ and function to _____.",
+                options: ["Afferent arteriole; secrete renin", "Distal convoluted tubule; sense NaCl concentration", "Glomerulus; form the filtration slit", "Collecting duct; respond to ADH"],
+                correct: 1,
+                reasoning: "The macula densa is a region of specialized cells in the DCT that lies adjacent to the juxtaglomerular apparatus. It senses the NaCl content of the filtrate and provides feedback to regulate GFR.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The most accurate statement regarding the composition of urine compared to glomerular filtrate is that urine:",
+                options: ["Contains no glucose or amino acids", "Has a higher concentration of urea and other wastes", "Is isotonic to blood plasma", "Has a lower concentration of water"],
+                correct: 1,
+                reasoning: "Through the processes of reabsorption and secretion, water is conserved and wastes are concentrated. Therefore, urea, creatinine, and other excretory products are present in a much higher concentration in urine than in the initial filtrate.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A patient with syndrome of inappropriate antidiuretic hormone (SIADH) secretion would be expected to have:",
+                options: ["Low blood sodium (hyponatremia) and concentrated urine", "High blood sodium (hypernatremia) and dilute urine", "Low blood volume and increased thirst", "High blood pressure and edema"],
+                correct: 0,
+                reasoning: "SIADH involves constant ADH action, leading to excessive water reabsorption. This dilutes blood sodium (hyponatremia) and produces a small volume of concentrated urine, even when it is not appropriate.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The process of reabsorption in the nephron involves the movement of substances from the _____ to the _____.",
+                options: ["Glomerulus; Bowman's capsule", "Peritubular capillaries; tubular lumen", "Tubular lumen; peritubular capillaries", "Afferent arteriole; efferent arteriole"],
+                correct: 2,
+                reasoning: "Reabsorption is defined as the movement of substances from the tubular filtrate back into the peritubular capillary blood.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The primary site for the reabsorption of the majority of filtered water, ions, and all organic nutrients is the:",
+                options: ["Glomerulus", "Proximal Convoluted Tubule (PCT)", "Loop of Henle", "Distal Convoluted Tubule (DCT)"],
+                correct: 1,
+                reasoning: "The text states that over 80% of the filtrate, including all glucose, amino acids, and vitamins, is reabsorbed in the PCT, making it the major site of reabsorption.",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The scientific field dedicated to the study of the structure, function, and diseases of the kidneys is known as:",
+                options: ["Urology", "Nephrology", "Endocrinology", "Histology"],
+                correct: 1,
+                reasoning: "The text provides this exact definition: 'The science concerned with the structure, functions and diseases of the kidneys is called nephrology.'",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The term 'renal calculus' is synonymous with:",
+                options: ["Nephritis", "Kidney stone", "Renal failure", "Pyelonephritis"],
+                correct: 1,
+                reasoning: "A renal calculus is the medical term for a kidney stone. Nephritis is inflammation, renal failure is loss of function, and pyelonephritis is a kidney infection.",
+                topic: "Kidney Disorders & Transplants"
+            },
+            {
+                question: "The primary function of the urinary bladder is to:",
+                options: ["Filter nitrogenous wastes from the blood", "Reabsorb water and ions from the urine", "Store urine until micturition", "Regulate the pH of urine"],
+                correct: 2,
+                reasoning: "The text describes the urinary bladder as a 'hollow and distensible muscular organ' that 'serves as a urine reservoir.'",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "A patient with alkalosis (high blood pH) would likely show increased renal secretion of:",
+                options: ["Hydrogen ions (H+)", "Bicarbonate ions (HCO3-)", "Sodium ions (Na+)", "Potassium ions (K+)"],
+                correct: 1,
+                reasoning: "To correct alkalosis, the kidneys must reduce the blood's alkalinity. They do this by excreting bicarbonate ions (a base) and conserving hydrogen ions (an acid).",
+                topic: "Renal Physiology"
+            },
+            {
+                question: "The myogenic mechanism of renal autoregulation involves:",
+                options: ["The macula densa sensing NaCl levels", "The constriction of the afferent arteriole in response to stretch", "The release of renin from the juxtaglomerular cells", "The action of aldosterone on the DCT"],
+                correct: 1,
+                reasoning: "The myogenic mechanism is an intrinsic property of vascular smooth muscle. An increase in arterial pressure stretches the afferent arteriole, causing it to constrict and prevent a rise in GFR, and vice versa.",
+                topic: "Renal Physiology"
+            }
+        ];
+        
+        // This object will dynamically store the score for each topic
+        let topicData = {};
+        
+        let currentQuestion = 0;
+        let userAnswers = Array(questions.length).fill(null);
+        let visitedQuestions = Array(questions.length).fill(false);
+        let totalTimeLeft = 50 * 60; // Total time based on number of questions (50)
+        let timerInterval;
+        
+        // Initialize the quiz
+        function initQuiz() {
+            // Generate question menu
+            const menu = document.getElementById('question-menu');
+            menu.innerHTML = '';
+            
+            questions.forEach((_, index) => {
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = index + 1;
+                questionNumber.onclick = () => goToQuestion(index);
+                menu.appendChild(questionNumber);
+            });
+            
+            // Load first question
+            loadQuestion(0);
+            
+            // Start timer
+            startTimer();
+        }
+        
+        // Start the countdown timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+        
+        // Update the timer display
+        function updateTimer() {
+            // Update total timer
+            const tMinutes = Math.floor(totalTimeLeft / 60);
+            let tSeconds = totalTimeLeft % 60;
+            tSeconds = tSeconds < 10 ? '0' + tSeconds : tSeconds;
+            document.getElementById('total-timer').textContent = `${tMinutes}:${tSeconds}`;
+            
+            if (totalTimeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            } else {
+                totalTimeLeft--;
+            }
+        }
+        
+        // Load a specific question
+        function loadQuestion(index) {
+            currentQuestion = index;
+            visitedQuestions[index] = true;
+            
+            // Update question menu
+            document.querySelectorAll('.question-number').forEach((el, i) => {
+                el.className = 'question-number';
+                if (i === index) el.classList.add('current');
+                else if (userAnswers[i] !== null) el.classList.add('answered');
+                else if (visitedQuestions[i]) el.classList.add('visited');
+            });
+            
+            // Display question
+            const question = questions[index];
+            document.getElementById('question-text').textContent = `${index + 1}. ${question.question}`;
+            
+            // Hide reasoning by default
+            const reasoningContent = document.getElementById('reasoning-content');
+            reasoningContent.style.display = 'none';
+            
+            // Display options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, optIndex) => {
+                const optElement = document.createElement('div');
+                optElement.className = 'option';
+                
+                // Add selected and visual feedback classes if an answer exists
+                if (userAnswers[index] !== null) {
+                    if (optIndex === userAnswers[index]) {
+                        optElement.classList.add(userAnswers[index] === question.correct ? 'correct' : 'incorrect');
+                    }
+                    if (optIndex === question.correct) {
+                        optElement.classList.add('correct');
+                    }
+                    optElement.style.pointerEvents = 'none'; // Disable clicks after answering
+                }
+                
+                optElement.textContent = option;
+                optElement.onclick = () => selectOption(optIndex);
+                optionsContainer.appendChild(optElement);
+            });
+        }
+        
+        // Select an option
+        function selectOption(optIndex) {
+            // Prevent changing the answer after selecting an option
+            if (userAnswers[currentQuestion] !== null) {
+                return;
+            }
+        
+            userAnswers[currentQuestion] = optIndex;
+            
+            const optionsContainer = document.getElementById('options-container');
+            const options = optionsContainer.getElementsByClassName('option');
+            const currentQuestionData = questions[currentQuestion];
+        
+            for (let i = 0; i < options.length; i++) {
+                // Add the correct/incorrect visual feedback
+                if (i === optIndex) {
+                    options[i].classList.add(optIndex === currentQuestionData.correct ? 'correct' : 'incorrect');
+                }
+                
+                // Highlight the correct answer if the user's choice was wrong
+                if (optIndex !== currentQuestionData.correct && i === currentQuestionData.correct) {
+                     options[i].classList.add('correct');
+                }
+                
+                options[i].style.pointerEvents = 'none'; // Disable clicks after selection
+            }
+            
+            loadQuestion(currentQuestion); // Reload to update question menu state
+        }
+        
+        // Toggle reasoning visibility
+        function toggleReasoning() {
+            const reasoningContent = document.getElementById('reasoning-content');
+            const reasoningText = document.getElementById('reasoning-text');
+            const currentQuestionData = questions[currentQuestion];
+        
+            if (reasoningContent.style.display === 'block') {
+                reasoningContent.style.display = 'none';
+            } else {
+                reasoningText.textContent = currentQuestionData.reasoning;
+                reasoningContent.style.display = 'block';
+            }
+        }
+        
+        // Navigation functions
+        function goToQuestion(index) {
+            loadQuestion(index);
+        }
+        
+        function navigate(direction) {
+            if (direction === 'next' && currentQuestion < questions.length - 1) {
+                loadQuestion(currentQuestion + 1);
+            } else if (direction === 'prev' && currentQuestion > 0) {
+                loadQuestion(currentQuestion - 1);
+            } else if (direction === 'skip') {
+                // Mark as skipped and move to next question
+                if (currentQuestion < questions.length - 1) {
+                    loadQuestion(currentQuestion + 1);
+                }
+            }
+        }
+        
+        // Check password on sign in
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('login-error');
+            
+            if (password === 'PreMium-001') {
+                // Student password
+                showSection('form-section');
+            } else if (password === 'Dev-PreMium-736') {
+                // Developer password - bypass form
+                simulateFormFill();
+                showSection('quiz-section');
+                initQuiz();
+            } else {
+                // Show error
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        // Validate student form
+        function validateForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const mobile = document.getElementById('mobile').value;
+            
+            // Simple validation
+            if (!name || !email || !mobile) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            if (!email.endsWith('@gmail.com')) {
+                alert('Email must be a Gmail address');
+                return;
+            }
+            
+            if (!mobile.startsWith('+92') || mobile.length < 13) {
+                alert('Mobile number must be in Pakistani format (+92XXXXXXXXXX)');
+                return;
+            }
+            
+            // If validation passes, show quiz section
+            showSection('quiz-section');
+            initQuiz();
+        }
+        
+        // Show a specific section
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+        
+        // Show modal
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // Hide modal
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Show submit confirmation modal
+        function showSubmitModal() {
+            showModal('submit-modal');
+        }
+        
+        // Show retake confirmation modal
+        function showRetakeModal() {
+            showModal('retake-modal');
+        }
+        
+        // Submit test and show results
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let score = 0;
+            
+            // Dynamically count questions and scores by topic
+            topicData = {};
+            questions.forEach(q => {
+                if (!topicData[q.topic]) {
+                    topicData[q.topic] = { total: 0, correct: 0, incorrect: 0 };
+                }
+                topicData[q.topic].total++;
+            });
+
+            userAnswers.forEach((answer, index) => {
+                const q = questions[index];
+                if (answer !== null) {
+                    if (answer === q.correct) {
+                        score++;
+                        topicData[q.topic].correct++;
+                    } else {
+                        topicData[q.topic].incorrect++;
+                    }
+                }
+            });
+            
+            // Display score
+            document.getElementById('score').textContent = `${score}/${questions.length}`;
+            
+            // Update the topic breakdown table dynamically
+            const topicScoreBody = document.getElementById('topic-score-body');
+            topicScoreBody.innerHTML = ''; // Clear previous content
+            
+            let totalCorrect = 0;
+            let totalIncorrect = 0;
+            
+            for (const topic in topicData) {
+                const data = topicData[topic];
+                const percentage = ((data.correct / data.total) * 100).toFixed(1);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${topic}</td>
+                    <td>${data.total}</td>
+                    <td>${data.correct}</td>
+                    <td>${data.incorrect}</td>
+                    <td>${percentage}%</td>
+                `;
+                topicScoreBody.appendChild(row);
+                
+                totalCorrect += data.correct;
+                totalIncorrect += data.incorrect;
+            }
+            
+            // Add the total row
+            const totalRow = document.createElement('tr');
+            totalRow.style.fontWeight = 'bold';
+            totalRow.style.backgroundColor = '#e6f7ff';
+            const totalPercentage = ((totalCorrect / questions.length) * 100).toFixed(1);
+            totalRow.innerHTML = `
+                <td>Total</td>
+                <td>${questions.length}</td>
+                <td>${totalCorrect}</td>
+                <td>${totalIncorrect}</td>
+                <td>${totalPercentage}%</td>
+            `;
+            topicScoreBody.appendChild(totalRow);
+            
+            // Display student info in a table
+            const name = document.getElementById('name').value || 'Simulated User';
+            const email = document.getElementById('email').value || 'developer@example.com';
+            const mobile = document.getElementById('mobile').value || '+923001234567';
+            
+            const studentInfoTableBody = document.getElementById('student-info-table-body');
+            studentInfoTableBody.innerHTML = `
+                <tr><td>Name</td><td>${name}</td></tr>
+                <tr><td>Email</td><td>${email}</td></tr>
+                <tr><td>Mobile</td><td>${mobile}</td></tr>
+                <tr><td>Test Date</td><td>${new Date().toLocaleDateString()}</td></tr>
+                <tr><td>Time Spent</td><td>${formatTimeSpent()}</td></tr>
+                <tr><td>Test ID</td><td>PreMium-001PHY</td></tr>
+            `;
+            
+            // Show result section
+            showSection('result-section');
+            hideModal('submit-modal');
+        }
+        
+        // Format time spent on test
+        function formatTimeSpent() {
+            const totalSeconds = questions.length * 60 - totalTimeLeft;
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${minutes}m ${seconds}s`;
+        }
+        
+        // Restart the test
+        function restartTest() {
+            // Reset answers and navigation
+            userAnswers = Array(questions.length).fill(null);
+            visitedQuestions = Array(questions.length).fill(false);
+            currentQuestion = 0;
+            totalTimeLeft = questions.length * 60;
+            
+            // Go to first question
+            loadQuestion(0);
+            startTimer();
+            
+            // Show quiz section
+            showSection('quiz-section');
+            hideModal('retake-modal');
+        }
+        
+        // Simulate form fill for developer bypass
+        function simulateFormFill() {
+            document.getElementById('name').value = 'Developer User';
+            document.getElementById('email').value = 'developer@gmail.com';
+            document.getElementById('mobile').value = '+923000047325';
+        }
+        
+        // Initialize on page load
+        window.onload = function() {
+            // Any additional initialization if needed
+        };
+    </script>
+</body>
+</html>
